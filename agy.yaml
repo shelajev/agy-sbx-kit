@@ -9,7 +9,7 @@ description: >-
   Run Google's Antigravity CLI (agy) in YOLO mode inside a Docker Sandbox.
   First run prints a Google OAuth URL you complete in your local browser;
   credentials persist across sandbox restarts.
-version: "1.1.1"
+version: "1.2.0"
 sourceUrl: https://github.com/shelajev/agy-sbx-kit
 licenses: [Apache-2.0]
 
@@ -86,7 +86,10 @@ capabilities:
           refreshToken: agy-oauth-refresh-proxy-managed
         # Declarative v3 equivalent of the v2 Go-template credential file.
         credentialFile:
-          path: ~/.gemini/antigravity-cli/antigravity-oauth-token
+          # Current agy (1.5.x) reads the "unified" token store. The legacy
+          # antigravity-oauth-token path makes agy take the non-consumer route,
+          # which fails the eligibility check for personal (AI Pro) accounts.
+          path: ~/.gemini/antigravity-cli/antigravity-oauth-token-unified
           structure:
             token:
               access_token: "{{.AccessToken}}"
@@ -94,6 +97,7 @@ capabilities:
               refresh_token: "{{.RefreshToken}}"
               expiry: "9999-12-31T23:59:59Z"
             auth_method: "${{ kit.args.auth_method }}"
+            unified: true
             # GCP login is incomplete without these non-secret fields. The
             # host OAuth store retains tokens, not project/region selection.
             project_id: "${{ kit.args.gcp_project }}"
@@ -136,3 +140,11 @@ capabilities:
           user: agent
           env: [WORKSPACE_DIR]
           description: Seed permissive Antigravity settings for sandboxed operation
+        - command: |
+            set -eu
+            d="$HOME/.gemini/antigravity-cli"
+            f="$d/antigravity-oauth-token-unified-session"
+            mkdir -p "$d"
+            [ -e "$f" ] || { : > "$f"; chmod 0600 "$f"; }
+          user: agent
+          description: Create the session marker agy needs to load the unified token

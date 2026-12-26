@@ -58,6 +58,7 @@ capabilities:
           - cloudcode-pa.googleapis.com:443
           - daily-cloudcode-pa.googleapis.com:443
           - generativelanguage.googleapis.com:443
+          - jetski-webchannel.googleapis.com:443
 
   - type: com.docker.sandbox/credential@1
     # Faithful to v2, where credentials were optional. Without a host binding,
@@ -80,6 +81,7 @@ capabilities:
           - cloudcode-pa.googleapis.com
           - daily-cloudcode-pa.googleapis.com
           - generativelanguage.googleapis.com
+          - jetski-webchannel.googleapis.com
           - www.googleapis.com
         sentinels:
           accessToken: agy-oauth-access-proxy-managed

@@ -86,7 +86,7 @@ capabilities:
           refreshToken: agy-oauth-refresh-proxy-managed
         # Declarative v3 equivalent of the v2 Go-template credential file.
         credentialFile:
-          path: ~/.gemini/antigravity-cli/antigravity-oauth-token
+          path: ~/.gemini/antigravity-cli/antigravity-oauth-token-unified
           structure:
             token:
               access_token: "{{.AccessToken}}"
@@ -98,6 +98,7 @@ capabilities:
             # host OAuth store retains tokens, not project/region selection.
             project_id: "${{ kit.args.gcp_project }}"
             region: "${{ kit.args.gcp_location }}"
+            unified: true
 
   - type: com.docker.sandbox/lifecycle@1
     config:
@@ -136,3 +137,6 @@ capabilities:
           user: agent
           env: [WORKSPACE_DIR]
           description: Seed permissive Antigravity settings for sandboxed operation
+      files:
+        - path: /home/agent/.gemini/antigravity-cli/antigravity-oauth-token-unified-session
+          overwrite: false

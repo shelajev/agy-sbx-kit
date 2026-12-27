@@ -75,7 +75,7 @@ OAuth remains the default and needs no project ID.
 The credential proxy reuses the host's `antigravity` OAuth session. No token
 export or copied login file is needed. The kit writes `auth_method`, `project_id`,
 and `region` alongside proxy placeholders in
-`~/.gemini/antigravity-cli/antigravity-oauth-token`. A GCP session with missing
+`~/.gemini/antigravity-cli/antigravity-oauth-token-unified`. A GCP session with missing
 project/region can be treated as signed out even when OAuth tokens are available.
 
 The default `auth_method=consumer` selects the personal-account route. If a
@@ -101,7 +101,7 @@ sbx exec agy-gcp-project agy models
 3. Google redirects you to a `http://localhost:36742/oauth-callback?code=...` URL that won't load — that's expected.
 4. Copy the full URL from your browser's address bar and paste it back at the sandbox prompt.
 
-Inside the sandbox, Antigravity still sees `~/.gemini/antigravity-cli/antigravity-oauth-token`, but it contains proxy-managed sentinel values rather than your real access and refresh tokens. The real credentials remain in Docker Sandboxes' host credential store, where they can be reused by other sandboxes created from the same kit.
+Inside the sandbox, Antigravity still sees `~/.gemini/antigravity-cli/antigravity-oauth-token-unified`, but it contains proxy-managed sentinel values rather than your real access and refresh tokens. The real credentials remain in Docker Sandboxes' host credential store, where they can be reused by other sandboxes created from the same kit.
 
 An existing Antigravity token created before this kit declared OAuth cannot be imported automatically. After updating the kit, complete one fresh login so the proxy can capture and manage the token exchange.
 
